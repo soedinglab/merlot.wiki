@@ -50,6 +50,8 @@ Plot the principal elastic tree
 `plot_elastic_tree(ElasticTree, colorcells = NULL)`
 a vector containing colors for the cells can be given to the function. If no vector is provided an internal pallete of colors will be used for the different branches.
 
+![Elastic](https://github.com/soedinglab/merlot/blob/master/WikiImages/Elastic.png)
+
 # Gene Expression Space Embedding
 The gene expression profiles for the nodes in the elastic tree will be reconstructed by embedding the tree structure in the ExpressionMatrix space.
 
