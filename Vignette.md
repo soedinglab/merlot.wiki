@@ -71,6 +71,8 @@ C0 can be used instead of T0 to indicate which cell in the dataset will be consi
 The pseudotimes for the cells can be visualized using:
 `plot_pseudotimes(CellCoordinates, Pseudotimes)`
 
+![Pseudotime](https://github.com/soedinglab/merlot/blob/master/WikiImages/Pseudotime.png)
+
 Plot gene expression profile as a function of pseudotime
 
 `plot_pseudotime_expression_gene(GeneName = "Fgf4" , EmbeddedTree = EmbeddedTree, Pseudotimes = Pseudotimes, addlegend = T)`
