@@ -1,0 +1,33 @@
+# 1) Download
+download the scTree_0.1.0.tar.gz file from github.
+
+# 2) Python Dependencies:
+scTree consists of 1 part written in Python, which is distributed with the R package for which the following packages need to be installed. Take into account that scTree uses python 3.
+
+scipy, matplotlib, plotly, scikits.bootstrap, pandas, python3-tk
+
+In case you don’t have a standard python3 installation, e.g you installed it using anaconda, whn using the package you will need to set the location of your working python3 binary in the python_url variable in the ScaffoldTree() function. By default it is set to “/usr/bin/python3”
+
+# 3) R Dependencies:
+scTree needs certain R dependencies to be installed in order to properly work. Most of the packages can be installed either with the install.packages() function from R or from bioconductor.
+
+car, rgl, rpgraph, igraph, fields.
+
+Optional packages:
+energy, WGCNA, VGAM
+
+Rpgraph can be installed following the instructions from the developers site.
+[https://github.com/Albluca/rpgraph/wiki](https://github.com/Albluca/rpgraph/wiki)
+
+The steps can be summarized in:
+`install.packages(pkgs = "rJava", repos="http://rforge.net", type = 'source')`
+
+For rJava **you have to have Java installed** in your system. You can install **default-jre, open jdk**
+
+`install.packages("devtools")`
+`library(devtools)`
+`install.packages(c("bigpca", "irlba", "nsprcomp", "plotly","fields", "igraph", "rgl", "tictoc"))`
+
+
+# 4) Install scTree
+install.packages("/url_in_your_computer/scTree_0.1.0.tar.gz",  "types"="source", repos = NULL)
