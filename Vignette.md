@@ -1,0 +1,85 @@
+Example for running the tool on the Guo's Dataset (Here is the original [article](http://www.sciencedirect.com/science/article/pii/S1534580710001103))
+
+First load the scTree library:
+`library(merlot)`
+
+# Reading the dataset expression matrix and creating manifold coordinates 
+
+Read the example Guo dataset ExpressionMatrix that is distributed with the package:
+
+`DataFile= paste(find.package("merlot"), "/example/GuoDescription.txt", sep="")`
+`Dataset=ReadDataset(DataFile)`
+
+The expression matrix is a mxn dimensional matrix where cells are going to be the rows and columns the different expression values for the genes being analyzed.
+
+MERLoT works on manifold coordinates. In this example we are going to use the [destiny](https://www.helmholtz-muenchen.de/icb/research/groups/quantitative-single-cell-dynamics/software/destiny/index.html) package in order to calculate a diffusion map from which we are going to use the first 3 coordinates. 
+
+`library(destiny)`
+`DatasetDM <- DiffusionMap(Dataset$ExpressionMatrix, density.norm = T, verbose = F, sigma="global")`
+
+We keep the first 3 coordinates from the calculated diffusion map
+`CellCoordinates=DatasetDM@eigenvectors[,1:3]`
+
+# Scaffold Tree calculation
+Given the coordinates from the manifold, MERLoT will first calculate a scaffold tree to initialize the next step where a principal elastic tree will be calculated. 
+`ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates)`
+
+The Scaffold tree can be visualized using the following function
+plot_scaffold_tree(ScaffoldTree = ScaffoldTree)
+
+**Note1:** This function only works if 2 or 3 dimensions are used.
+**Note2:** If you don't have a default python3 installation, i.e you dont execute your python3 scripts by using `python3 MyScript.py` which can happend if you installed python with anaconda, then you need to set up the correct value for the _python_location_ variable to link your python binary.
+
+`ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates, python_location = "/usr/bin/python")`
+
+# Principal Elastic Tree Calculation 
+
+Set the number of nodes that will be use to create the elastic principal tree
+
+`NumberOfNodes=100`
+
+We calculate the elastic principal tree using the scaffold tree for its initialization
+
+`ElasticTree= CalculateElasticTree(ScaffoldTree = ScaffoldTree, N_yk = NumberOfNodes, FixEndpoints = F)`
+
+Plot the principal elastic tree
+`plot_elastic_tree(ElasticTree, colorcells = NULL)`
+a vector containing colors for the cells can be given to the function. If no vector is provided an internal pallete of colors will be used for the different branches.
+
+# Gene Expression Space Embedding
+The gene expression profiles for the nodes in the elastic tree will be reconstructed by embedding the tree structure in the ExpressionMatrix space.
+
+`EmbeddedTree= GenesSpaceEmbedding(ExpressionMatrix = Dataset$ExpressionMatrix, ElasticTree = ElasticTree)`
+
+# Pseudotime calculation
+
+Calculate Pseudotimes for the nodes in the Tree in the low dinensional space or in the full gene expression space
+
+`Pseudotimes=CalculatePseudotimes(ElasticTree, T0 = 1)`
+`Pseudotimes=CalculatePseudotimes(EmbeddedTree, T0 = 1)`
+
+T0 tells the function which endpoint in the elastic tree will be considered as the initial time point.
+C0 can be used instead of T0 to indicate which cell in the dataset will be considered as the initial time point. 
+
+The pseudotimes for the cells can be visualized using:
+`plot_pseudotimes(CellCoordinates, Pseudotimes)`
+
+Plot gene expression profile as a function of pseudotime
+
+`plot_pseudotime_expression_gene(GeneName = "Fgf4" , EmbeddedTree = EmbeddedTree, Pseudotimes = Pseudotimes, addlegend = T)`
+
+Plots the averaged expression and the interpolated expression matrices. both matrices are returned as part of a list object
+`OrderedMatrix=plot_heatmaps_embedding(Pseudotimes, EmbeddedTree, log_tranform=F)`
+
+# Finding differentially expressed genes between different parts of the tree or in specific branches
+
+Differentially Expressed Genes among two subpopulations in the tree
+
+`Group1=EmbeddedTree$Branches[[1]]`
+`Group2=EmbeddedTree$Branches[[2]]`
+`DifferentiallyExpressedGenes=subpopulations_differential_expression(SubPopulation1 = Group1, SubPopulation2 = Group2, EmbeddedTree = EmbeddedTree, mode = "cells")`
+
+Differentially Expressed Genes in a specific branch
+
+`Branch1Genes=branch_differential_expression(Branch =1, EmbeddedTree, mode="cells")`
+`Branch2Genes=branch_differential_expression(Branch =2, EmbeddedTree, mode="cells")`
