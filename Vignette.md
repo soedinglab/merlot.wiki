@@ -94,8 +94,12 @@ Differentially Expressed Genes among two sub populations in the tree
 
 `DifferentiallyExpressedGenes=subpopulations_differential_expression(SubPopulation1 = Group1, SubPopulation2 = Group2, EmbeddedTree = EmbeddedTree, mode = "cells")`
 
+All genes will be sorted according to their p-values (calculated by applying the kruskall wallis method for comparing the two defined subpopulations). The returned object contains the GenesNames, p-values, e-values and original order index in the Gene List (subtracted from the colnames in the provided ExpressionMatrix). 
+
 Differentially Expressed Genes in a specific branch
 
 `Branch1Genes=branch_differential_expression(Branch =1, EmbeddedTree, mode="cells")`
 
 `Branch2Genes=branch_differential_expression(Branch =2, EmbeddedTree, mode="cells")`
+
+All genes will be sorted according to their p-values (calculated by applying the kruskall wallis method for comparing the selected branch against the rest of the cells in the tree). The returned object contains the GenesNames, p-values, e-values and original order index in the Gene List (subtracted from the colnames in the provided ExpressionMatrix). 
