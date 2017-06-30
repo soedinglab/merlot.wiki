@@ -57,6 +57,7 @@ The gene expression profiles for the nodes in the elastic tree will be reconstru
 Calculate Pseudotimes for the nodes in the Tree in the low dinensional space or in the full gene expression space
 
 `Pseudotimes=CalculatePseudotimes(ElasticTree, T0 = 1)`
+
 `Pseudotimes=CalculatePseudotimes(EmbeddedTree, T0 = 1)`
 
 T0 tells the function which endpoint in the elastic tree will be considered as the initial time point.
@@ -70,17 +71,21 @@ Plot gene expression profile as a function of pseudotime
 `plot_pseudotime_expression_gene(GeneName = "Fgf4" , EmbeddedTree = EmbeddedTree, Pseudotimes = Pseudotimes, addlegend = T)`
 
 Plots the averaged expression and the interpolated expression matrices. both matrices are returned as part of a list object
+
 `OrderedMatrix=plot_heatmaps_embedding(Pseudotimes, EmbeddedTree, log_tranform=F)`
 
 # Finding differentially expressed genes between different parts of the tree or in specific branches
 
-Differentially Expressed Genes among two subpopulations in the tree
+Differentially Expressed Genes among two sub populations in the tree
 
 `Group1=EmbeddedTree$Branches[[1]]`
+
 `Group2=EmbeddedTree$Branches[[2]]`
+
 `DifferentiallyExpressedGenes=subpopulations_differential_expression(SubPopulation1 = Group1, SubPopulation2 = Group2, EmbeddedTree = EmbeddedTree, mode = "cells")`
 
 Differentially Expressed Genes in a specific branch
 
 `Branch1Genes=branch_differential_expression(Branch =1, EmbeddedTree, mode="cells")`
+
 `Branch2Genes=branch_differential_expression(Branch =2, EmbeddedTree, mode="cells")`
