@@ -15,6 +15,7 @@ The expression matrix is a mxn dimensional matrix where cells are going to be th
 MERLoT works on manifold coordinates. In this example we are going to use the [destiny](https://www.helmholtz-muenchen.de/icb/research/groups/quantitative-single-cell-dynamics/software/destiny/index.html) package in order to calculate a diffusion map from which we are going to use the first 3 coordinates. 
 
 `library(destiny)`
+
 `DatasetDM <- DiffusionMap(Dataset$ExpressionMatrix, density.norm = T, verbose = F, sigma="global")`
 
 We keep the first 3 coordinates from the calculated diffusion map
