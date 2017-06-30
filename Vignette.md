@@ -27,8 +27,8 @@ Given the coordinates from the manifold, MERLoT will first calculate a scaffold 
 
 The Scaffold tree can be visualized using the following function
 plot_scaffold_tree(ScaffoldTree = ScaffoldTree)
-![Scaffold1](https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold1.png)
-![Scaffold2](https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold2.png)
+
+![Scaffold](https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold.png)
 
 
 **Note1:** This function only works if 2 or 3 dimensions are used.
