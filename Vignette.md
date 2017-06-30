@@ -79,6 +79,9 @@ Plot gene expression profile as a function of pseudotime
 
 Plots the averaged expression and the interpolated expression matrices. both matrices are returned as part of a list object
 
+![GeneProfile](https://github.com/soedinglab/merlot/blob/master/WikiImages/GeneProfile.png)
+
+
 `OrderedMatrix=plot_heatmaps_embedding(Pseudotimes, EmbeddedTree, log_tranform=F)`
 
 # Finding differentially expressed genes between different parts of the tree or in specific branches
