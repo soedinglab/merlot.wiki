@@ -27,8 +27,9 @@ Given the coordinates from the manifold, MERLoT will first calculate a scaffold 
 
 The Scaffold tree can be visualized using the following function
 plot_scaffold_tree(ScaffoldTree = ScaffoldTree)
+![Scaffold1](https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold1.png)
+![Scaffold2](https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold2.png)
 
-https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold1.png
 
 **Note1:** This function only works if 2 or 3 dimensions are used.
 **Note2:** If you don't have a default python3 installation, i.e you dont execute your python3 scripts by using `python3 MyScript.py` which can happend if you installed python with anaconda, then you need to set up the correct value for the _python_location_ variable to link your python binary.
