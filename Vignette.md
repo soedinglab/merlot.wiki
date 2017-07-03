@@ -21,7 +21,7 @@ MERLoT works on manifold coordinates. In this example we are going to use the [d
 We keep the first 3 coordinates from the calculated diffusion map
 `CellCoordinates=DatasetDM@eigenvectors[,1:3]`
 
-# Scaffold Tree calculation
+## Scaffold Tree calculation
 Given the coordinates from the manifold, MERLoT will first calculate a scaffold tree to initialize the next step where a principal elastic tree will be calculated. 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates)`
 
@@ -36,7 +36,7 @@ plot_scaffold_tree(ScaffoldTree = ScaffoldTree)
 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates, python_location = "/usr/bin/python")`
 
-# Principal Elastic Tree Calculation 
+## Principal Elastic Tree Calculation 
 
 Set the number of nodes that will be use to create the elastic principal tree
 
@@ -52,12 +52,12 @@ a vector containing colors for the cells can be given to the function. If no vec
 
 ![Elastic](https://github.com/soedinglab/merlot/blob/master/WikiImages/Elastic.png)
 
-# Gene Expression Space Embedding
+## Gene Expression Space Embedding
 The gene expression profiles for the nodes in the elastic tree will be reconstructed by embedding the tree structure in the ExpressionMatrix space.
 
 `EmbeddedTree= GenesSpaceEmbedding(ExpressionMatrix = Dataset$ExpressionMatrix, ElasticTree = ElasticTree)`
 
-# Pseudotime calculation
+## Pseudotime calculation
 
 Calculate Pseudotimes for the nodes in the Tree in the low dinensional space or in the full gene expression space
 
@@ -84,7 +84,7 @@ Plots the averaged expression and the interpolated expression matrices. both mat
 
 `OrderedMatrix=plot_heatmaps_embedding(Pseudotimes, EmbeddedTree, log_tranform=F)`
 
-# Finding differentially expressed genes between different parts of the tree or in specific branches
+## Finding differentially expressed genes between different parts of the tree or in specific branches
 
 Differentially Expressed Genes among two sub populations in the tree
 
