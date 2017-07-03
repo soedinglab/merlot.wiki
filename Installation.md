@@ -32,7 +32,7 @@ Optional packages:
 * WGCNA
 * VGAM
 
-Rpgraph can be installed following the instructions from the developer's [site](https://github.com/Albluca/rpgraph/wiki).
+Rpgraph can be installed following the instructions from the [developer's site](https://github.com/Albluca/rpgraph/wiki).
 
 The steps can be summarized in:
 `install.packages(pkgs = "rJava", repos="http://rforge.net", type = 'source')`
