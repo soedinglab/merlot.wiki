@@ -3,7 +3,7 @@ Example for running the tool on the Guo's Dataset (Here is the original [article
 First load the scTree library:
 `library(merlot)`
 
-# Reading the dataset expression matrix and creating manifold coordinates 
+## Reading the dataset expression matrix and creating manifold coordinates 
 
 Read the example Guo dataset ExpressionMatrix that is distributed with the package:
 
