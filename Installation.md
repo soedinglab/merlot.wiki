@@ -44,4 +44,11 @@ For rJava **you have to have Java installed** in your system. You can install **
 
 
 ## 4) Install MERLoT
+Install from source:
+
 `install.packages("/url_in_your_computer/merlot_0.1.0.tar.gz",  "types"="source", repos = NULL)`
+
+Install from github:
+
+`library(devtools)`
+`install_github("soedinglab/merlot")`
