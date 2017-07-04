@@ -81,7 +81,7 @@ The pseudotimes for the cells can be visualized using:
 
 Plot gene expression profile as a function of pseudotime
 
-`plot_pseudotime_expression_gene(GeneName = "Fgf4" , EmbeddedTree = EmbeddedTree, Pseudotimes = Pseudotimes, addlegend = T)`
+`plot_pseudotime_expression_gene(GeneName = "Gata4" , EmbeddedTree = EmbeddedTree, Pseudotimes = Pseudotimes, addlegend = T)`
 
 Plots the averaged expression and the interpolated expression matrices. both matrices are returned as part of a list object
 
