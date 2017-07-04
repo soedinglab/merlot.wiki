@@ -69,6 +69,9 @@ a vector containing colors for the cells can be given to the function. If no vec
 ![Elastic](https://github.com/soedinglab/merlot/blob/master/WikiImages/Elastic.png)
 
 ## Gene Expression Space Embedding
+
+Ideally the lineage of a differentiation process would be studied without dimensionality reduction, in order to preserve the information inherent in gene expression. This is unfeasible because of the noise levels, but the low-dimensional principal tree lets us circumvent this limitation. The low-dimensional tree can be transformed to one in the full gene expression space by mapping nodes as intermediate points of the cells that were assigned to them in manifold space.
+
 The gene expression profiles for the nodes in the elastic tree will be reconstructed by embedding the tree structure in the ExpressionMatrix space.
 
 `EmbeddedTree= GenesSpaceEmbedding(ExpressionMatrix = Dataset$ExpressionMatrix, ElasticTree = ElasticTree)`
