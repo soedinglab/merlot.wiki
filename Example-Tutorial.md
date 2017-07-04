@@ -43,7 +43,9 @@ The scaffold tree can be visualized using the following function
 
 ## Principal Elastic Tree Calculation 
 
-Set the number of nodes that will be use to create the elastic principal tree
+Having obtained the scaffold tree, it can be used to initialize and calculate a principal elastic tree. Given the tree topology calculated in the previous step, the principal elastic tree will approximate the distribution of cells in the given manifold by minimizing the approximation error between the data and the nodes in the tree and minimizing an energetic function. For more information about principal elastic trees, visit the following [repository](https://github.com/auranic/Elastic-principal-graphs/wiki) from Andrey Zinovyev.
+
+First, the user needs to set the number of nodes that will be use to create the elastic principal tree
 
 `NumberOfNodes=100`
 
