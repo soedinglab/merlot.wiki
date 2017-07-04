@@ -13,17 +13,18 @@ Read the example Guo dataset ExpressionMatrix that is distributed with the packa
 
 The expression matrix is a mxn dimensional matrix where cells are going to be the rows and columns the different expression values for the genes being analyzed.
 
-MERLoT works on manifold coordinates. In this example we are going to use the [destiny](https://www.helmholtz-muenchen.de/icb/research/groups/quantitative-single-cell-dynamics/software/destiny/index.html) package in order to calculate a diffusion map from which we are going to use the first 3 coordinates. 
+MERLoT works on manifold coordinates, produced by any dimensionality reduction algorithm. In this example we are going to use the [destiny](https://www.helmholtz-muenchen.de/icb/research/groups/quantitative-single-cell-dynamics/software/destiny/index.html) package in order to calculate a diffusion map from which we are going to use the first 3 coordinates. However other dimensionality reduction algorithms such as Monocle2 or SLICER can also be used to calculate manifold coordinates and use them as input for MERLoT.
 
 `library(destiny)`
 
 `DatasetDM <- DiffusionMap(Dataset$ExpressionMatrix, density.norm = T, verbose = F, sigma="global")`
 
-We keep the first 3 coordinates from the calculated diffusion map
+We keep the first 3 coordinates from the calculated diffusion map.Note that while 3 dimensions are enough for this example, they may not be enough for more complex cases. The more complex a topology is, the more dimensions are usually needed to capture it. Technically, a topology with n bifurcations can be represented in at most n-1 dimensions.
+
 `CellCoordinates=DatasetDM@eigenvectors[,1:3]`
 
 ## Scaffold Tree calculation
-Given the coordinates from the manifold, MERLoT will first calculate a scaffold tree to initialize the next step where a principal elastic tree will be calculated. 
+Given the coordinates from the manifold, MERLoT will first calculate a scaffold tree, whose skeleton will go through different cells in the dataset. This scaffold tree is of fundamental importance to define the tree topology (i.e. location of endpoints, branchpoints and how they are connected) and subsequently initialize the next step where a principal elastic tree will be calculated. 
 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates)`
 
