@@ -78,6 +78,8 @@ The gene expression profiles for the nodes in the elastic tree will be reconstru
 
 ## Pseudotime calculation
 
+Pseudotime is an abstract concept quantifying the progress of a cell through differentiation, which instead of being measure in terms of time, it is measure in terms of similarity among the expression profiles respect a starting point. In the context of a tree this progress can be measured as distance from any point - be it an end point(T0=) or a particular cell (C0=). In this way, expert knowledge about the process can be incorporated easily in the calculations.
+
 Calculate pseudotimes for the nodes in the Tree in the low dimensional space or in the full gene expression space
 
 `Pseudotimes=CalculatePseudotimes(ElasticTree, T0 = 1)`
