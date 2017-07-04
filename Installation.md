@@ -14,7 +14,7 @@ MERLoT consists of 1 part written in Python, which is distributed with the R pac
 In case you don’t have a standard python3 installation, e.g you installed it using anaconda, when using the package you will need to set the location of your working python3 binary in the _python_url_ variable in the _ScaffoldTree()_ function. By default it is set to “/usr/bin/python3” (See the Vignette Section, ScaffoldTree() function, for more information).
 
 ## 3) R Dependencies:
-MERLoT needs certain R dependencies to be installed in order to properly work. Most of the packages can be installed either with the install.packages() function from R or from bioconductor.
+MERLoT depends on certain R packages in order to work properly. Most of the packages can be installed either via CRAN (with the install.packages() function) or via Bioconductor.
 
 * car
 * rgl
