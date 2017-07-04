@@ -1,4 +1,4 @@
-Example for running the tool on the Guo's Dataset (Here is the original [article](http://www.sciencedirect.com/science/article/pii/S1534580710001103))
+This example will introduce the MERLoT package using a dataset that represent the embryonic development from the zygote state until the 64 cells state embryo, presented by Guo et al, 2010 (Here is the original [article](http://www.sciencedirect.com/science/article/pii/S1534580710001103))
 
 First load the MERLoT library:
 
