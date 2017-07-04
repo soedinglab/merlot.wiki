@@ -1,6 +1,7 @@
 Example for running the tool on the Guo's Dataset (Here is the original [article](http://www.sciencedirect.com/science/article/pii/S1534580710001103))
 
 First load the MERLoT library:
+
 `library(merlot)`
 
 ## Reading the dataset expression matrix and creating manifold coordinates 
