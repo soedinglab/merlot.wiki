@@ -37,7 +37,7 @@ The scaffold tree can be visualized using the following function
 
 **Note1:** Automatic visualization of the scaffold tree is only possible for 2 or 3 dimensions.
 
-**Note2:** The scaffold tree function internally uses a python script. In this stage it is critical that the python installation that is used by the active R instance is the one that has all the dependencies installed. If not (e.g. you are using a conda environment), you need to provide the location of the correct python binary to the _python_location_ argument in the _CalculateScaffoldTree()_ function as in the example:
+**Note2:** The scaffold tree function internally uses a python script. In this stage it is critical that the python installation that is used by the active R instance is the one that has all the dependencies installed. If not (e.g. you are using a conda environment), you need to provide the location of the correct python binary to the _python_location_ argument in the _CalculateScaffoldTree()_ function as in the following example:
 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates, python_location = "/usr/bin/python3")`
 
