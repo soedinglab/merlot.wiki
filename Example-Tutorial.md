@@ -28,17 +28,18 @@ Given the coordinates from the manifold, MERLoT will first calculate a scaffold 
 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates)`
 
-The Scaffold tree can be visualized using the following function
-plot_scaffold_tree(ScaffoldTree = ScaffoldTree)
+The scaffold tree can be visualized using the following function
+
+`plot_scaffold_tree(ScaffoldTree = ScaffoldTree)`
 
 ![Scaffold](https://github.com/soedinglab/merlot/blob/master/WikiImages/Scaffold.png)
 
 
-**Note1:** This function only works if 2 or 3 dimensions are used.
+**Note1:** Automatic visualization of the scaffold tree is only possible for 2 or 3 dimensions.
 
-**Note2:** If you don't have a default python3 installation, i.e you don't execute your python3 scripts by using `python3 MyScript.py` which can happen if you installed python with anaconda, then you need to set up the correct value for the _python_location_ variable to link your python binary.
+**Note2:** The scaffold tree function internally uses a python script. In this stage it is critical that the python installation that is used by the active R instance is the one that has all the dependencies installed. If not (e.g. you are using a conda environment), you need to provide the location of the correct python binary to the _python_location_ argument in the _CalculateScaffoldTree()_ function as in the example:
 
-`ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates, python_location = "/usr/bin/python")`
+`ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates, python_location = "/usr/bin/python3")`
 
 ## Principal Elastic Tree Calculation 
 
