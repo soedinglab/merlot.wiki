@@ -53,6 +53,13 @@ We calculate the elastic principal tree using the scaffold tree for its initiali
 
 `ElasticTree= CalculateElasticTree(ScaffoldTree = ScaffoldTree, N_yk = NumberOfNodes, FixEndpoints = F)`
 
+The method will try to accommodate all N_yk nodes on the tree. Using more nodes increases the resolution of gene expression but it also decreases the number of real cells assigned to each node. Using too many nodes presents two main difficulties: it will either force the tree to assume an unnatural topology in order to accommodate the additional nodes, or it will keep a correct overall topology but assign very few cells to each node. In this case, the inferred gene expression trajectories will be much more sensitive to the noise in the data that local averaging removed. On the other hand, using too few nodes will mean that the subtle differences that drive differentiation will be drowned by averaging over very coarse groups. The number of nodes in the elastic tree can be viewed as the resolution of a grid in the (pseudo)temporal coordinate that explains the evolution of the process. 
+
+Additionally to the number of nodes, the principal elastic tree algorithm minimizes an elastic energy function that mainly depends on two parameters: mu and lambda (see this [link](https://github.com/auranic/Elastic-principal-graphs/wiki/Elastic-energy-of-graph-embedding-into-a-multidimensional-space) for a detailed explanation). In order to produce a proper approximation the lambda and mu values need to be in concordance with the number of nodes that are aimed to be included in the tree. For this, we have optimized the lambda and mu values in such a way that the work for the tree topologies that we found in real datasets using 100 nodes for the principal elastic tree. If nonsense topologies result from this step, users can play around modifying the number of nodes to be included in the tree or changing the values for the mu and lambda parameters. By default this values are set to lambda_0 = 2.03e-09, mu_0 = 0.00625. Users can change those values by: 
+
+CalculateElasticTree(ScaffoldTree, N_yk, lambda_0 = new_lambda_0, mu_0 = new_mu_0) 
+
+
 Plot the principal elastic tree:
 
 `plot_elastic_tree(ElasticTree, colorcells = NULL)`
