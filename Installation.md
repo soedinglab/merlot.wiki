@@ -7,7 +7,6 @@ MERLoT consists of 1 part written in Python, which is distributed with the R pac
 * scipy
 * matplotlib
 * plotly
-* scikits.bootstrap
 * pandas
 * python3-tk
 
