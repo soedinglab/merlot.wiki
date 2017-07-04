@@ -51,4 +51,5 @@ Install from source:
 Install from github:
 
 `library(devtools)`
+
 `install_github("soedinglab/merlot")`
