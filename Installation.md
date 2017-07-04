@@ -1,7 +1,4 @@
-## 1) Download
-download the merlot_0.1.0.tar.gz file from github.
-
-## 2) Python Dependencies:
+## 1) Python Dependencies:
 MERLoT consists of 1 part written in Python, which is distributed with the R package for which the following packages need to be installed. Take into account that MERLoT uses python 3.
 
 * scipy
@@ -13,7 +10,7 @@ MERLoT consists of 1 part written in Python, which is distributed with the R pac
 **NOTE:**
 In case you don’t have a standard python3 installation, e.g you installed it using anaconda, when using the package you will need to set the location of your working python3 binary in the _python_url_ variable in the _ScaffoldTree()_ function. By default it is set to “/usr/bin/python3” (See the Vignette Section, ScaffoldTree() function, for more information).
 
-## 3) R Dependencies:
+## 2) R Dependencies:
 MERLoT depends on certain R packages in order to work properly. Most of the packages can be installed either via CRAN (with the install.packages() function) or via Bioconductor.
 
 * car
@@ -41,6 +38,9 @@ For rJava **you have to have Java installed** in your system. You can install **
 `install.packages("devtools")`
 `library(devtools)`
 `install.packages(c("bigpca", "irlba", "nsprcomp", "plotly","fields", "igraph", "rgl", "tictoc"))`
+
+## 3) Download
+download the [merlot_0.1.0.tar.gz](https://github.com/soedinglab/merlot/blob/master/merlot_0.1.0.tar.gz) file.
 
 
 ## 4) Install MERLoT
