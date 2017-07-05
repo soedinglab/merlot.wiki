@@ -77,16 +77,16 @@ The gene expression profiles for the nodes in the elastic tree will be reconstru
 
 ## Pseudotime calculation
 
-Pseudotime is an abstract concept quantifying the progress of a cell through differentiation, which instead of being measure in terms of time, it is measure in terms of similarity among the expression profiles respect a starting point. In the context of a tree this progress can be measured as distance from any point - be it an end point(T0=) or a particular cell (C0=). In this way, expert knowledge about the process can be incorporated easily in the calculations.
+Pseudotime is an abstract concept quantifying the progress of a cell through differentiation. Contrary to wall time, the pseudotime of a cell is measured in relative terms, as its distance from an arbitrary starting point in the manifold. In the context of a tree this progress can be measured as distance from any node - be it an end point (`T0=`) or a particular cell (`C0=`). Expert knowledge about the process can be incorporated easily in the calculations by choosing the correct starting point for pseudotime calculation.
 
-Calculate pseudotimes for the nodes in the Tree in the low dimensional space or in the full gene expression space
+Calculate pseudotimes for the nodes in the Tree in the low dimensional space or in the full gene expression space:
 
 `Pseudotimes=CalculatePseudotimes(ElasticTree, T0 = 1)`
 
 `Pseudotimes=CalculatePseudotimes(EmbeddedTree, T0 = 1)`
 
 T0 tells the function which endpoint in the elastic tree will be considered as the initial time point.
-C0 can be used instead of T0 to indicate which cell in the dataset will be considered as the initial time point. 
+C0 can be used instead of T0 to indicate which cell in the dataset will be considered as the initial time point.
 
 The pseudotimes for the cells can be visualized using:
 
@@ -94,33 +94,32 @@ The pseudotimes for the cells can be visualized using:
 
 ![Pseudotime](https://github.com/soedinglab/merlot/blob/master/WikiImages/Pseudotime.png)
 
-Plot gene expression profile as a function of pseudotime
+Plot gene expression profile as a function of pseudotime:
 
 `plot_pseudotime_expression_gene(GeneName = "Gata4" , EmbeddedTree = EmbeddedTree, Pseudotimes = Pseudotimes, addlegend = T)`
 
-Plots the averaged expression and the interpolated expression matrices. both matrices are returned as part of a list object
+Plots the averaged expression and the interpolated expression matrices. The function also returns both matrices in a list object.
 
 ![GeneProfile](https://github.com/soedinglab/merlot/blob/master/WikiImages/GeneProfile.png)
 
-
 `OrderedMatrix=plot_heatmaps_embedding(Pseudotimes, EmbeddedTree, log_tranform=F)`
 
-## Finding differentially expressed genes between different parts of the tree or in specific branches
+## Differential gene expression along pseudotime
 
-Differentially Expressed Genes among two sub populations in the tree
+Finding genes that are differentially expressed between two sub-populations in the tree is easy. First, define the sub-populations (e.g. two branches of the tree):
 
 `Group1=EmbeddedTree$Branches[[1]]`
 
 `Group2=EmbeddedTree$Branches[[2]]`
 
-`DifferentiallyExpressedGenes=sub-populations_differential_expression(SubPopulation1 = Group1, SubPopulation2 = Group2, EmbeddedTree = EmbeddedTree, mode = "cells")`
+`DifferentiallyExpressedGenes=subpopulations_differential_expression(SubPopulation1 = Group1, SubPopulation2 = Group2, EmbeddedTree = EmbeddedTree, mode = "cells")`
 
-All genes will be sorted according to their p-values (calculated by applying the Kruskall-Wallis method for comparing the two defined sub-populations). The returned object contains the GenesNames, p-values, e-values and original order index in the Gene List (taken from the colnames in the provided ExpressionMatrix). 
+This function applies the Kruskal-Wallis test on the two defined sub-populations and returns all genes, sorted according to their p-values. The returned object contains the GenesNames, p-values, e-values and original order index in the Gene List (taken from the `colnames` in the provided `ExpressionMatrix`).
 
-Differentially Expressed Genes in a specific branch
+The same test can be applied to find genes that are differentially expressed in a specific branch:
 
-`Branch1Genes=branch_differential_expression(Branch =1, EmbeddedTree, mode="cells")`
+`Branch1Genes=branch_differential_expression(Branch=1, EmbeddedTree, mode="cells")`
 
-`Branch2Genes=branch_differential_expression(Branch =2, EmbeddedTree, mode="cells")`
+`Branch2Genes=branch_differential_expression(Branch=2, EmbeddedTree, mode="cells")`
 
-All genes will be sorted according to their p-values (calculated by applying the Kruskall-Wallis method for comparing the selected branch against the rest of the cells in the tree). The returned object contains the GenesNames, p-values, e-values and original order index in the Gene List (taken from the colnames in the provided ExpressionMatrix). 
+This function is based on `subpopulations_differential_expression`. It defines one branch as one sub-population and the rest of the tree as the other, and performs the Kruskal-Wallis test on them. The return value is similar to `subpopulations_differential_expression`.
