@@ -1,4 +1,4 @@
-This example will introduce the MERLoT package using a dataset that represents the embryonic development from the zygote state until the 64 cells state embryo, presented by Guo et al, 2010 (Here is the original [article](http://www.sciencedirect.com/science/article/pii/S1534580710001103))
+This example will introduce the MERLoT package using a dataset that represents the embryonic development from the zygote state until the 64 cells state embryo, presented by Guo et al, 2010 (Here is the original [article](http://www.sciencedirect.com/science/article/pii/S1534580710001103)).
 
 ## Load the MERLoT library:
 
@@ -6,20 +6,20 @@ This example will introduce the MERLoT package using a dataset that represents t
 
 ## Reading the dataset expression matrix and creating manifold coordinates 
 
-Read the example Guo dataset ExpressionMatrix that is distributed with the package:
+Read the expression matrix of the Guo dataset that is distributed with the package:
 
 `DataFile= paste(find.package("merlot"), "/example/GuoDescription.txt", sep="")`
 `Dataset=ReadDataset(DataFile)`
 
-The expression matrix is a mxn dimensional matrix where cells are going to be the rows and columns the different expression values for the genes being analyzed.
+The expression matrix is an `NxG` dimensional matrix with cells at the rows and gene expression values in the columns.
 
-MERLoT works on manifold coordinates, produced by any dimensionality reduction algorithm. In this example we are going to use the [destiny](https://www.helmholtz-muenchen.de/icb/research/groups/quantitative-single-cell-dynamics/software/destiny/index.html) package in order to calculate a diffusion map from which we are going to use the first 3 coordinates. However other dimensionality reduction algorithms such as Monocle2 or SLICER can also be used to calculate manifold coordinates and use them as input for MERLoT.
+MERLoT works on manifold coordinates, produced by any dimensionality reduction algorithm. In this example we are going to use the [destiny](https://www.helmholtz-muenchen.de/icb/research/groups/quantitative-single-cell-dynamics/software/destiny/index.html) package in order to calculate a diffusion map from which we are going to use the first 3 coordinates. However other dimensionality reduction algorithms such as [Monocle2](http://cole-trapnell-lab.github.io/monocle-release/getting-started/) or [SLICER](https://github.com/jw156605/SLICER) can also be used to calculate manifold coordinates and use them as input for MERLoT.
 
 `library(destiny)`
 
 `DatasetDM <- DiffusionMap(Dataset$ExpressionMatrix, density.norm = T, verbose = F, sigma="global")`
 
-We keep the first 3 coordinates from the calculated diffusion map.Note that while 3 dimensions are enough for this example, they may not be enough for more complex cases. The more complex a topology is, the more dimensions are usually needed to capture it. Technically, a topology with n bifurcations can be represented in at most n-1 dimensions.
+We keep the first 3 coordinates from the calculated diffusion map.Note that while 3 dimensions are enough for this example, they may not be enough for more complex cases. The more complex a topology is, the more dimensions are usually needed to capture it. Technically, a topology with `n` bifurcations can be represented in at most `n-1` dimensions.
 
 `CellCoordinates=DatasetDM@eigenvectors[,1:3]`
 
@@ -28,7 +28,7 @@ Given the coordinates from the manifold, MERLoT will first calculate a scaffold 
 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates)`
 
-The scaffold tree can be visualized using the following function
+The scaffold tree can be visualized using the following function:
 
 `plot_scaffold_tree(ScaffoldTree = ScaffoldTree)`
 
@@ -41,9 +41,9 @@ The scaffold tree can be visualized using the following function
 
 `ScaffoldTree=CalculateScaffoldTree(CellCoordinates = CellCoordinates, python_location = "/usr/bin/python3")`
 
-## Principal Elastic Tree Calculation 
+## Principal Elastic Tree calculation 
 
-Having obtained the scaffold tree, it can be used to initialize and calculate a principal elastic tree. Given the tree topology calculated in the previous step, the principal elastic tree will approximate the distribution of cells in the given manifold by minimizing the approximation error between the data and the nodes in the tree and minimizing an energetic function. For more information about principal elastic trees, visit the following [repository](https://github.com/auranic/Elastic-principal-graphs/wiki) from Andrey Zinovyev.
+Having obtained the scaffold tree, it can be used to initialize and calculate a principal elastic tree. Given the tree topology calculated in the previous step, the principal elastic tree will approximate the distribution of cells in the given manifold by minimizing the approximation error between the data and the nodes in the tree and minimizing an energy function. More information about this tool is readily available in its github [repository](https://github.com/auranic/Elastic-principal-graphs/wiki).
 
 First, the user needs to set the number of nodes that will be use to create the elastic principal tree
 
@@ -55,10 +55,9 @@ We calculate the elastic principal tree using the scaffold tree for its initiali
 
 The method will try to accommodate all N_yk nodes on the tree. Using more nodes increases the resolution of gene expression but it also decreases the number of real cells assigned to each node. Using too many nodes presents two main difficulties: it will either force the tree to assume an unnatural topology in order to accommodate the additional nodes, or it will keep a correct overall topology but assign very few cells to each node. Too many nodes will result in a noisier reconstructed gene expression profile as a function of pseudotime (see next section). On the other hand, using too few nodes will mean that the subtle differences that drive differentiation will be drowned by averaging over very coarse groups. The number of nodes in the elastic tree can be viewed as the resolution of a grid in the (pseudo)temporal coordinate that explains the evolution of the process. 
 
-Additionally to the number of nodes, the principal elastic tree algorithm minimizes an elastic energy function that mainly depends on two parameters: mu and lambda (see this [link](https://github.com/auranic/Elastic-principal-graphs/wiki/Elastic-energy-of-graph-embedding-into-a-multidimensional-space) for a detailed explanation). In order to produce a proper approximation the lambda and mu values need to be in concordance with the number of nodes that are aimed to be included in the tree. For this, we have optimized the lambda and mu values in such a way that the work for the tree topologies that we found in real datasets using 100 nodes for the principal elastic tree. If nonsense topologies result from this step, users can play around modifying the number of nodes to be included in the tree or changing the values for the mu and lambda parameters. By default this values are set to lambda_0 = 2.03e-09, mu_0 = 0.00625. Users can change those values by: 
+In order to produce the resulting tree, the algorithm minimizes an elastic energy function that mainly depends on two parameters, mu and lambda (see this bla) The values of lambda and mu that will produce balanced trees change according to how many nodes the tree consists of. We propose default values for mu (mu_0 = 0.00625) and lambda (lambda_0 = 2.03e-09) that produced balanced trees with 100 nodes on real datasets. These values, while robust, are not guaranteed to work for every dataset. Users can adjust their values in the `CalculateElasticTree` function call:
 
-CalculateElasticTree(ScaffoldTree, N_yk, lambda_0 = new_lambda_0, mu_0 = new_mu_0) 
-
+`CalculateElasticTree(ScaffoldTree, N_yk, lambda_0 = new_lambda_0, mu_0 = new_mu_0)`
 
 Plot the principal elastic tree:
 
