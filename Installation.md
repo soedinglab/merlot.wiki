@@ -38,7 +38,7 @@ For rJava **you have to have Java installed** in your system. You can install **
 `install.packages(c("bigpca", "irlba", "nsprcomp", "plotly","fields", "igraph", "rgl", "tictoc"))`
 
 ## 3) Download
-Download the [merlot_0.1.0.tar.gz](https://github.com/soedinglab/merlot/archive/master.zip) file.
+Download the [merlot](https://github.com/soedinglab/merlot/archive/master.zip) file.
 
 
 ## 4) Install MERLoT
