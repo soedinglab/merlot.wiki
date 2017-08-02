@@ -5,7 +5,7 @@ MERLoT consists of 1 part written in Python, which is distributed with the R pac
 * pandas
 * python3-tk
 * numpy
-*csgraph_mod (modified version of csgraph) which you can install from here: https://github.com/soedinglab/csgraph_mod
+* csgraph_mod (modified version of csgraph) which you can install from here: https://github.com/soedinglab/csgraph_mod
 
 
 **NOTE:**
