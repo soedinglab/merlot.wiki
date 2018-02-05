@@ -4,4 +4,4 @@ MERLot is a tool that can reconstruct the lineage tree topology that explains th
 
 Please follow the instructions from the [installation](https://github.com/soedinglab/merlot/wiki/Installation)  section for preparing your system to use MERLoT.
 
-Once you installed everything you need, please take a look at this [tutorial](https://github.com/soedinglab/merlot/wiki/Example-Tutorial), where we show the main characteristics of MERLoT on a read dataset. 
+Once you installed everything you need, please take a look at this [tutorial](https://github.com/soedinglab/merlot/wiki/Example-Tutorial), where we show the main characteristics of MERLoT on a real dataset. 
