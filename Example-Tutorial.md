@@ -118,8 +118,8 @@ This function applies the Kruskal-Wallis test on the two defined sub-populations
 
 The same test can be applied to find genes that are differentially expressed in a specific branch:
 
-`Branch1Genes=branch_differential_expression(Branch=1, EmbeddedTree, mode="cells")`
+`Branch1Genes=branch_differential_expression(Branch=1, EmbeddedTree)`
 
-`Branch2Genes=branch_differential_expression(Branch=2, EmbeddedTree, mode="cells")`
+`Branch2Genes=branch_differential_expression(Branch=2, EmbeddedTree)`
 
 This function is based on `subpopulations_differential_expression`. It defines one branch as one sub-population and the rest of the tree as the other, and performs the Kruskal-Wallis test on them. The return value is similar to `subpopulations_differential_expression`.
