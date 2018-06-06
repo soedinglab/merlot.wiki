@@ -8,7 +8,7 @@ This example will introduce the MERLoT package using a dataset that represents t
 
 Read the expression matrix of the Guo dataset that is distributed with the package:
 
-`DataFile= paste(find.package("merlot"), "/example/GuoDescription.txt", sep="")`
+`DataFile= paste(find.package("merlot"),"/example/Guo2010.txt", sep="")`
 `Dataset=ReadDataset(DataFile)`
 
 The expression matrix is an `NxG` dimensional matrix with cells at the rows and gene expression values in the columns.
@@ -17,7 +17,7 @@ MERLoT works on manifold coordinates, produced by any dimensionality reduction a
 
 `library(destiny)`
 
-`DatasetDM <- DiffusionMap(Dataset$ExpressionMatrix, density.norm = T, verbose = F, sigma="global")`
+`DatasetDM <- DiffusionMap(Dataset$ExpressionMatrix)`
 
 We keep the first 3 coordinates from the calculated diffusion map.Note that while 3 dimensions are enough for this example, they may not be enough for more complex cases. The more complex a topology is, the more dimensions are usually needed to capture it. Technically, a topology with `n` bifurcations can be represented in at most `n-1` dimensions.
 
@@ -51,12 +51,15 @@ First, the user needs to set the number of nodes that will be use to create the 
 
 We calculate the elastic principal tree using the scaffold tree for its initialization
 
-`ElasticTree= CalculateElasticTree(ScaffoldTree = ScaffoldTree, N_yk = NumberOfNodes, FixEndpoints = F)`
+`ElasticTree= CalculateElasticTree(ScaffoldTree = ScaffoldTree, N_yk = NumberOfNodes)`
 
 The method will try to accommodate all N_yk nodes on the tree. Using more nodes increases the resolution of gene expression but it also decreases the number of real cells assigned to each node. Using too many nodes presents two main difficulties: it will either force the tree to assume an unnatural topology in order to accommodate the additional nodes, or it will keep a correct overall topology but assign very few cells to each node. Too many nodes will result in a noisier reconstructed gene expression profile as a function of pseudotime (see next section). On the other hand, using too few nodes will mean that the subtle differences that drive differentiation will be drowned by averaging over very coarse groups. The number of nodes in the elastic tree can be viewed as the resolution of a grid in the (pseudo)temporal coordinate that explains the evolution of the process. 
 
 In order to produce the resulting tree, the algorithm minimizes an elastic energy function that mainly depends on two parameters, mu and lambda (see this (see this [link](https://github.com/auranic/Elastic-principal-graphs/wiki/Elastic-energy-of-graph-embedding-into-a-multidimensional-space) for a detailed explanation). The values of lambda and mu that will produce balanced trees change according to how many nodes the tree consists of. We propose default values for mu (mu_0 = 0.00625) and lambda (lambda_0 = 2.03e-09) that produced balanced trees with 100 nodes on real datasets. These values, while robust, are not guaranteed to work for every dataset. Users can adjust their values in the `CalculateElasticTree` function call:
 
+`CalculateElasticTree(ScaffoldTree, N_yk)`
+
+In case lamba_0 and mu_0 are aimed to be changed:
 `CalculateElasticTree(ScaffoldTree, N_yk, lambda_0 = new_lambda_0, mu_0 = new_mu_0)`
 
 Plot the principal elastic tree:
@@ -66,6 +69,11 @@ Plot the principal elastic tree:
 a vector containing colors for the cells can be given to the function. If no vector is provided an internal palette of colors will be used for the different branches.
 
 ![Elastic](https://github.com/soedinglab/merlot/blob/master/WikiImages/Elastic.png)
+
+In case very complex trees that required the use of many dimensions, a 2-d plot function can be used to visualize the data. It is also helpful in order to identify the internal numbering of endpoints, branchpoints and branches in the ElasticTree data object. 
+
+`plot_flattened_tree(ElasticTree, legend_position="bottomright")`
+![Elastic](https://github.com/soedinglab/merlot/blob/master/WikiImages/Flattened.png)
 
 ## Gene Expression Space Embedding
 
